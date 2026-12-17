@@ -19,7 +19,7 @@ concurrency:
 env:
   # Dominio donde se sirve la web: se usa en canonical, hreflang, sitemap y datos de Google.
   # Si se cambia el dominio en Settings > Pages, cambiarlo también aquí.
-  SITIO_URL: https://landing.appsmartpay.com
+  SITIO_URL: https://www.appsmartpay.com
 
 jobs:
   build:

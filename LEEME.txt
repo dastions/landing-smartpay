@@ -141,6 +141,7 @@ PAQUETE PARA EL PROGRAMADOR (17/12/2026)
 
 PUBLICACIÓN EN GITHUB PAGES (17/12/2026)
   Repositorio dastions/landing-smartpay, rama master. Cada push a master regenera y publica la web
-  (.github/workflows/deploy.yml) en https://landing.appsmartpay.com. El dominio está en SITIO_URL del workflow.
+  (.github/workflows/deploy.yml) en https://www.appsmartpay.com (dominio puesto en Settings → Pages del repositorio).
+  El dominio de las URL canónicas, sitemap y robots está en SITIO_URL del workflow: debe coincidir con el de Pages.
   GitHub Pages no ejecuta PHP: allí el formulario abre el correo del visitante (mailto a info@dastions.com).
   Para un hosting propio con PHP: node _herramientas/empaquetar.mjs (ZIP en Descargas).
