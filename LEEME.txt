@@ -1,0 +1,146 @@
+WEB SMARTPAY (DASTIONS) — web estática orientada a SEO
+=======================================================
+
+VER LA WEB EN LOCAL
+  1. Abrir una terminal en esta carpeta
+  2. node servidor-local.mjs
+  3. Abrir http://localhost:8124            (escritorio)
+     y   http://localhost:8124/vista-movil.html   (marco de móvil 390 px para revisar)
+
+CAMBIAR TEXTOS
+  Todo el contenido está en  datos.mjs  (servicios, tarifas, contacto, preguntas…).
+  Después de editarlo:  node build.mjs   → regenera todas las páginas, sitemap.xml y robots.txt.
+  No edites los index.html a mano: se sobrescriben al ejecutar build.mjs.
+
+PÁGINAS (URL limpias)
+  /                               Portada (pago QR para caravanas, parques naturales y servicios públicos)
+  /control-de-accesos/            /parking/                      /reserva-caravaning-pernocta/
+  /servicio-de-agua/              /puntos-de-luz/                /servicio-de-aire/
+  /lavaderos/                     /ticketing-eventos/            /basculas-de-camiones/
+  /servicios-desatendidos/        /tarifas/   /productos/   /contacto/   404.html
+
+SEO incluido
+  Title y meta description propios en cada página, un H1 con la palabra clave, H2 por sección,
+  canonical, Open Graph, datos estructurados (LocalBusiness, WebSite, ItemList en portada;
+  Service + BreadcrumbList + FAQPage en cada servicio), alt en todas las imágenes, sitemap.xml y robots.txt.
+
+ARCHIVOS
+  datos.mjs            contenido
+  build.mjs            generador de páginas
+  css/estilos.css      diseño
+  js/app.js            animaciones e interacciones (código propio)
+  js/vendor/lenis.min.js  scroll suave (librería libre MIT)
+  img/                 imágenes optimizadas (.webp) · img/origen = originales descargados
+
+PROVISIONAL — PENDIENTE DE CONFIRMAR
+  Dominio: se ha puesto https://www.appsmartpay.com en canonical/sitemap/schema (cambiar en datos.mjs → SITIO.url).
+  Redes sociales: no se ha encontrado ninguna en landing.appsmartpay.com ni en www.appsmartpay.com → no hay iconos de redes.
+  Enlaces legales: apuntan a la web actual (terms-conditions y #/legal de la landing).
+  Dirección: Tarragona, España (confirmado por Oriol; la web actual pone Barcelona). Falta calle y código postal si se quieren en Google.
+  Respuestas de las preguntas frecuentes y pasos de cada servicio: redactados a partir de los textos de las webs; revisar.
+  "Funcionando en plena naturaleza · Margalef": pie de foto deducido del collage (confirmar que se puede citar).
+  Tarifa que se muestra en parking / agua / luz / aire = packs de caravaning (confirmar).
+  Badge "Más elegido" en el pack Trío Rueda Feliz: inventado para diseño, quitar si no es cierto.
+  Tarjeta "Tú rentabilizas" con gráfico: marcado como "Ejemplo".
+
+IMÁGENES (todas provisionales, para sustituir cuando digas)
+  acceso-barrera-margalef.webp, poste-camara-solar-margalef.webp, totems-qr-teclado-margalef.webp,
+  teclado-totem-margalef.webp, totem-qr-reserva-margalef.webp, collage-margalef.webp
+        → recortes de tu collage OneDrive\Escritorio\VARIOS\SmartPay.png (fotos reales)
+  parque-natural-paisaje.webp (pernocta), parking-barrera.webp (parking)
+        → fotos de Unsplash que usa landing.appsmartpay.com (no son de DASTIONS)
+  lavadero-coches.webp (lavaderos) → car-wash.png de www.appsmartpay.com (foto de stock, recortada)
+  totem-teclado-qr-frente.webp (luz), totem-teclado-qr-34.webp (aire) → renders de Descargas (tótem amarillo)
+  modulo-bomba-agua.webp (agua), terminal-basic.webp (básculas), pago-movil-transaccion.webp (ticketing),
+  terminal-totem-smartpay.webp, modulo-solar.webp, modulo-termico.webp, city-plan.webp, town-plan.webp
+        → www.appsmartpay.com (productos)
+  logo-smartpay.png → Descargas\SmartPay_logo_3D_15_y_18cm\SmartPay_logo_redisenado_sin_fondo.png
+  favicon.png → www.appsmartpay.com
+
+ICONOS DE SERVICIO (img/iconos)
+  Generados con ChatGPT (lámina original en img/iconos/origen/lamina-chatgpt.png) y recortados a 256 px.
+  Son PNG negros con transparencia; la web los pinta con el color del texto (máscara CSS), así que
+  cambian de color solos (naranja, negro, blanco). Para cambiar uno: sustituir su PNG con el mismo nombre.
+
+IDIOMAS (español, inglés, catalán y francés)
+  Español en la raíz (/), inglés en /en/, catalán en /ca/ y francés en /fr/, con las URL traducidas
+  (p. ej. /en/access-control/, /ca/control-d-accessos/, /fr/controle-d-acces/).
+  Selector con banderas en la cabecera y en el menú del móvil: lleva a la misma página en el otro idioma.
+  Banderas dibujadas en SVG (los emojis de bandera no se ven en Windows y la catalana no existe como emoji).
+  Contenido de cada idioma: datos.mjs (es), datos-en.mjs, datos-ca.mjs, datos-fr.mjs.
+  Textos fijos de menús, botones, formulario y portada: textos.mjs.
+  SEO: <html lang>, hreflang entre las 4 versiones (+ x-default = español) y sitemap con las 56 URL enlazadas.
+  PROVISIONAL: traducciones hechas con IA; conviene que las revise un nativo antes de publicar.
+  Los nombres comerciales de los packs (Arranque con Café, Trío Rueda Feliz, Área Festival) se han dejado en español.
+  El correo que se genera desde el formulario lleva una línea "Idioma: EN/CA/FR" para saber en qué idioma contestar.
+
+FOTOS REALES DE ORIOL (17/12/2026) — originales en img/origen/fotos-oriol
+  Control de accesos   barrera-acceso-parque-natural.webp      (barrera parque natural)
+  Parking              parking-caravanas-totem-pago.webp       (tótem en parking de caravanas)
+  Reserva pernocta     acceso-parking-caravanas-barrera.webp   (acceso parking caravanas)
+  Servicio de agua     borne-agua-vaciado-autocaravanas.webp   (agua y vaciado de aguas negras)
+  Puntos de luz        borne-luz-azul-autocaravanas.webp       (tótem de luz azul)
+  Básculas camiones    bascula-camiones-control-barrera.webp   (sistema de control en báscula)
+  Serv. desatendidos   totem-lector-qr-reserva.webp            (tótem lector QR)
+  Mosaico de Contacto: además borne-luz-verde-autocaravanas.webp (tótem de luz verde) y el resto.
+  Servicio de aire     servicio-aire-inflado-neumaticos.webp   (poste de aire con manómetro)
+  Ticketing eventos    app-panel-movil-{es,en,ca,fr}.webp      (móvil con panel de la app, DATOS INVENTADOS)
+  Siguen provisionales: Lavaderos (falta foto real).
+
+MÓVIL CON PANEL DE LA APP
+  Maqueta en _herramientas/movil-panel.html (cifras inventadas, PROVISIONAL).
+  Para regenerar la imagen tras cambiar textos o cifras: node _herramientas/capturar-movil.mjs
+
+PRODUCTOS (17/12/2026)
+  Terminal Basic  terminal-basic-smartpay.webp (foto real del terminal de pared)
+  Tótem           totem-qr-smartpay.webp (tótem verde con lector QR)
+  Las imágenes anteriores quedan en img/origen/anteriores.
+
+FORMULARIO DE CONTACTO (17/12/2026)
+  El formulario envía solo a info@dastions.com mediante enviar.php (hosting con PHP y mail()).
+  Si el hosting no tiene PHP, la web lo detecta y abre el correo del visitante como antes.
+  En enviar.php: $DESTINO (quién recibe) y $REMITENTE (PROVISIONAL: buzón del dominio de la web).
+  Lleva campo trampa oculto contra robots y aviso de privacidad bajo el formulario.
+
+FRANJA "YA FUNCIONANDO EN" (portada, bajo el titular)
+  Sitios sacados de app.appsmartpay.com. Lista en textos.mjs → SITIOS_APP.
+
+PENDIENTE PARA PUBLICAR
+  - Dominio definitivo (SITIO.url en datos.mjs), Google Search Console y envío del sitemap.
+  - Foto real de lavaderos. Revisar cifras del panel y precios. Revisión nativa de EN y FR.
+
+PÁGINA LEGAL (17/12/2026)
+  /legal/ · /en/legal/ · /ca/legal/ · /fr/mentions-legales/ con aviso legal, privacidad y cookies.
+  Titular: Digital Application Solutions SL, NIF B72926538 (datos del aviso legal de dastions.com).
+  Textos en legal.mjs. La web no usa cookies, por eso no hay banner; si se añade analítica, hará falta.
+  Conviene que lo revise vuestro asesor antes de publicar.
+
+TIPOGRAFÍA
+  Inter Tight guardada en /fonts (licencia SIL OFL), cargada desde css/fuentes.css. La web ya no conecta con Google Fonts.
+
+ANCHO Y ESPACIADO (17/12/2026)
+  Todo el contenido usa el mismo ancho (--cont = --ancho = 1360px) y arranca en la línea del logo.
+  Espacios verticales reducidos: la portada pasa de ~9.270 a ~8.200 px de alto en pantalla grande.
+  Copia del CSS anterior: scratchpad (no hace falta) — para volver atrás, borrar el bloque "Ancho único" al final de css/estilos.css.
+
+PANTALLA DE CARGA (17/12/2026)
+  El logo se reconstruye al entrar: sale el sol, se dibujan las rayas, la barra y las letras de SmartPay,
+  y la pantalla se cierra en círculo hacia el sol (unos 2,3 s). Solo la primera vez por pestaña/sesión;
+  nunca con "reducir movimiento" ni sin JavaScript. Un clic la salta. Código en _herramientas/carga.mjs
+  y estilos al final de css/estilos.css (.carga). Para quitarla: borrar CARGA_HEAD y CARGA_BODY de build.mjs.
+
+TRANSICIÓN ENTRE PÁGINAS (17/12/2026)
+  Al pulsar un enlace de la web, la página se difumina y aparece el sol de SmartPay latiendo hasta que
+  carga la siguiente. No añade espera: con buena conexión apenas se ve. No se activa en anclas, enlaces
+  externos ni con Ctrl/clic central. Código: SALTO en _herramientas/carga.mjs, final de js/app.js y .salto en estilos.css.
+
+PAQUETE PARA EL PROGRAMADOR (17/12/2026)
+  Descargas\WEB-SMARTPAY-PARA-PUBLICAR.zip = carpeta web (solo lo publicable) + INSTRUCCIONES-PROGRAMADOR.txt.
+  .htaccess (raíz del proyecto) va dentro: HTTPS+www, 404, caché, compresión.
+  Para rehacerlo tras cualquier cambio: node _herramientas/empaquetar.mjs (regenera, deja fuera las fotos sin usar y comprueba que no falte nada).
+
+PUBLICACIÓN EN GITHUB PAGES (17/12/2026)
+  Repositorio dastions/landing-smartpay, rama master. Cada push a master regenera y publica la web
+  (.github/workflows/deploy.yml) en https://landing.appsmartpay.com. El dominio está en SITIO_URL del workflow.
+  GitHub Pages no ejecuta PHP: allí el formulario abre el correo del visitante (mailto a info@dastions.com).
+  Para un hosting propio con PHP: node _herramientas/empaquetar.mjs (ZIP en Descargas).

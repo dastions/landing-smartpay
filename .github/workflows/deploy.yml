@@ -1,5 +1,6 @@
-name: Deploy landing to GitHub Pages
+name: Publicar web en GitHub Pages
 
+# Cada push a master regenera la web (node build.mjs) y la publica en GitHub Pages.
 on:
   push:
     branches:
@@ -15,35 +16,39 @@ concurrency:
   group: pages
   cancel-in-progress: true
 
+env:
+  # Dominio donde se sirve la web: se usa en canonical, hreflang, sitemap y datos de Google.
+  # Si se cambia el dominio en Settings > Pages, cambiarlo también aquí.
+  SITIO_URL: https://landing.appsmartpay.com
+
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
+      - name: Descargar el código
         uses: actions/checkout@v4
 
-      - name: Setup Node.js
+      - name: Preparar Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 20
-          cache: npm
 
-      - name: Install dependencies
-        run: npm install
+      - name: Generar las páginas
+        run: node build.mjs
 
-      - name: Build project
-        run: npm run build
+      - name: Copiar solo lo publicable a _site
+        run: node _herramientas/preparar-web.mjs _site
 
-      - name: Prepare SPA fallback
-        run: cp dist/index.html dist/404.html
+      - name: Dominio propio (CNAME)
+        run: echo "${SITIO_URL#https://}" > _site/CNAME
 
-      - name: Setup GitHub Pages
+      - name: Configurar GitHub Pages
         uses: actions/configure-pages@v5
 
-      - name: Upload artifact
+      - name: Subir la web
         uses: actions/upload-pages-artifact@v3
         with:
-          path: ./dist
+          path: ./_site
 
   deploy:
     needs: build
@@ -52,6 +57,6 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Deploy to GitHub Pages
+      - name: Publicar en GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4

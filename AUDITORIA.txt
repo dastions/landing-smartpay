@@ -1,0 +1,47 @@
+AUDITORÍA PREVIA AL LANZAMIENTO · WEB SMARTPAY · 17/12/2026
+=============================================================
+
+Cómo repetirla (con el servidor local en marcha):
+  node _herramientas/auditoria-estatica.mjs     → SEO, enlaces, imágenes, datos estructurados, sitemap
+  node _herramientas/auditoria-navegador.mjs    → abre las 61 páginas en móvil y escritorio con Chrome real
+
+RESULTADO
+---------
+Revisión estática (60 páginas, 4 idiomas)                    0 errores · 0 avisos
+  - 1 título H1 por página, title y description de longitud correcta y sin duplicados
+  - canonical, idioma y versiones hreflang en todas, recíprocas entre los 4 idiomas
+  - datos estructurados (Google) válidos en todas
+  - 0 enlaces rotos, 0 imágenes rotas, todas las imágenes con texto alternativo
+  - sitemap.xml con las 60 URL y robots.txt con el sitemap
+
+Prueba en navegador real (61 páginas × móvil 390 px y escritorio 1440 px)
+  - 0 errores de JavaScript, 0 recursos que fallen
+  - 0 páginas con scroll horizontal, 0 textos menores de 11 px
+  - menú móvil: se abre en todas las páginas
+  - formulario (ES, EN, FR): avisa si falta algo y, relleno, muestra "¡Gracias!" y envía los datos
+  - carga media 256 ms en móvil y 285 ms en escritorio (servidor local)
+  - peso medio por página: 417 KB en móvil (antes 771) y 213 KB en escritorio; la más pesada, 709 KB
+  - el único aviso restante ("enlaces sin nombre") es falso: son los enlaces de los menús cerrados
+
+CORREGIDO DURANTE LA AUDITORÍA
+  - Títulos de Google demasiado largos (portada en 4 idiomas, aire, desatendidos, contacte) → acortados
+  - 3 descripciones de más de 160 caracteres → acortadas
+  - La foto principal de cada servicio se cargaba tarde (atributo "loading" duplicado) → ahora se carga la primera
+  - El móvil descargaba las fotos a tamaño escritorio → versiones de 800 px para móvil (8 fotos)
+  - Foto de la barrera del parque natural demasiado pesada → aligerada
+  - 9 imágenes que ya no se usaban → movidas a img/origen/sin-usar
+  - Imagen vacía en la lista de servicios de la portada → corregida
+
+FALTA ANTES DE PUBLICAR (no se puede probar en local)
+  1. Dominio definitivo: cambiar SITIO.url en datos.mjs si no es www.appsmartpay.com y ejecutar node build.mjs.
+  2. Hosting con PHP: probar un envío real del formulario y comprobar que llega a info@dastions.com.
+     En enviar.php, $REMITENTE debe ser un buzón del propio dominio (si no, puede ir a spam).
+  3. HTTPS activo y redirección de http:// y de la versión sin www.
+  4. Redirecciones 301 desde las direcciones de la web actual (por ejemplo /terms-conditions/, /contact)
+     a las nuevas, para no perder posicionamiento.
+  5. Página 404: configurar el hosting para que use /404.html.
+  6. Google Search Console: dar de alta el dominio y enviar sitemap.xml.
+  7. Revisar: textos legales (asesor), cifras del móvil del panel, precios, traducciones EN/FR.
+  8. Foto real de lavaderos (sigue la provisional).
+  9. No subir al hosting: _herramientas/, img/origen/, LEEME.txt, AUDITORIA.txt, vista-movil.html,
+     servidor-local.mjs, build.mjs, datos*.mjs, textos.mjs, legal.mjs.

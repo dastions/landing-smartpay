@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /vista-movil.html
+
+Sitemap: https://www.appsmartpay.com/sitemap.xml

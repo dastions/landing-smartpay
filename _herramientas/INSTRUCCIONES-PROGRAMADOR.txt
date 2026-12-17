@@ -1,0 +1,56 @@
+WEB SMARTPAY · INSTRUCCIONES PARA PUBLICAR
+==========================================
+
+QUÉ ES
+  Web estática (HTML, CSS, JS) en 4 idiomas: español en la raíz, /en/, /ca/ y /fr/.
+  60 páginas. Sin base de datos ni WordPress. Lo único que se ejecuta en el servidor es enviar.php (formulario).
+  La carpeta "web" es la raíz pública: subir TODO su contenido tal cual (incluido el fichero oculto .htaccess).
+
+REQUISITOS DEL HOSTING
+  - Apache con PHP 7.4 o superior y la función mail() habilitada (o bien SMTP, ver punto 3).
+  - Certificado SSL (HTTPS). Let's Encrypt sirve.
+  - Si el servidor es Nginx, trasladar las reglas de .htaccess a su configuración.
+
+PASOS
+  1. DOMINIO
+     La web está preparada para https://www.appsmartpay.com (canonical, hreflang, sitemap, datos de Google).
+     Si el dominio definitivo es otro, avisadnos antes y la regeneramos: no hay que buscar y reemplazar a mano.
+
+  2. SUBIR
+     Copiar el contenido de "web" a la raíz pública del dominio (public_html, httpdocs, www…).
+     Las direcciones son carpetas con index.html (/tarifas/, /en/pricing/…).
+
+  3. FORMULARIO DE CONTACTO (enviar.php)
+     - Envía cada solicitud a info@dastions.com.
+     - Cambiar $REMITENTE (línea 7) por un buzón real del dominio, p. ej. web@appsmartpay.com, y crearlo.
+       Si el remitente no es del dominio, los correos pueden acabar en spam.
+     - Configurar SPF/DKIM del dominio para ese envío.
+     - Si el hosting no permite mail(), cambiarlo por envío SMTP (PHPMailer) manteniendo la respuesta JSON {"ok":true}.
+     - Probar un envío real desde /contacto/ y confirmar que llega a info@dastions.com.
+     - Si el envío falla, la web abre el correo del visitante como alternativa (no se pierde el contacto).
+
+  4. .htaccess (incluido)
+     - Fuerza HTTPS y www (redirección 301). Ajustar el dominio en la línea RewriteRule si cambia.
+     - Página 404 propia (/404.html), compresión, caché y cabeceras de seguridad.
+
+  5. REDIRECCIONES DESDE LA WEB ANTIGUA
+     Si en este dominio había otra web, añadir redirecciones 301 de las direcciones antiguas
+     (p. ej. /contact, /terms-conditions/) a las nuevas (/contacto/, /legal/) para no perder posicionamiento.
+
+  6. GOOGLE
+     - Dar de alta el dominio en Google Search Console y enviar https://www.appsmartpay.com/sitemap.xml
+     - robots.txt ya permite rastrear todo y apunta al sitemap.
+
+COMPROBAR AL TERMINAR
+  [ ] https://www.appsmartpay.com abre la portada y http:// o sin www redirige a ella
+  [ ] Cambiar de idioma con el selector (bandera) funciona
+  [ ] Una dirección inventada muestra la página 404 de SmartPay
+  [ ] El formulario de /contacto/ llega a info@dastions.com
+  [ ] El botón "Reservar" lleva a https://app.appsmartpay.com
+
+PARA CAMBIOS FUTUROS
+  No editar los HTML a mano: se generan desde el proyecto original (node build.mjs).
+  Pedid los cambios a DASTIONS y se os entrega un paquete nuevo.
+
+CONTACTO
+  DASTIONS · Digital Application Solutions SL · info@dastions.com · 977 131 206

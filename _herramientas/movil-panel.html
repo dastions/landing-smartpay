@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>Móvil · panel SmartPay (genera la imagen)</title>
+<!-- Maqueta de la app de control SmartPay dentro de un móvil. DATOS INVENTADOS de ejemplo.
+     Se convierte en imagen con:  node _herramientas/capturar-movil.mjs   (?l=es|en|ca|fr) -->
+<link href="/css/fuentes.css" rel="stylesheet">
+<style>
+  :root { --n: #f9a846; --n2: #d17400; --t: #111; --g: #7a7a7a; --s: #f4f2ee; --ok: #22a06b; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Inter Tight', system-ui, sans-serif; background: transparent; color: var(--t); -webkit-font-smoothing: antialiased; }
+  .escena { position: relative; width: 520px; height: 860px; display: grid; place-items: center; }
+  .blob { position: absolute; width: 470px; height: 470px; border-radius: 50%; top: 190px; left: 25px; background: radial-gradient(circle at 30% 30%, #ffd79c, var(--n) 55%, var(--n2)); }
+  .phone { position: relative; z-index: 1; width: 360px; height: 760px; border-radius: 56px; padding: 11px; background: linear-gradient(155deg, #2a2a2e 0%, #0c0c0f 72%);
+    box-shadow: 0 50px 80px -24px rgba(0,0,0,.55), 0 20px 36px -14px rgba(0,0,0,.4), inset 0 2px 2px rgba(255,255,255,.18), inset 0 -6px 12px rgba(0,0,0,.5); }
+  .phone::after { content: ""; position: absolute; right: -3px; top: 170px; width: 4px; height: 76px; border-radius: 2px; background: #1a1a1d; }
+  .scr { position: relative; height: 100%; border-radius: 46px; overflow: hidden; background: var(--s); }
+  .isla { position: absolute; top: 11px; left: 50%; transform: translateX(-50%); width: 104px; height: 30px; border-radius: 20px; background: #000; z-index: 3; }
+  .sb { display: flex; justify-content: space-between; align-items: center; padding: 16px 30px 0; height: 46px; font-size: 14px; font-weight: 600; }
+  .sb i { display: inline-flex; gap: 5px; align-items: center; }
+  .sb i b { display: inline-block; width: 22px; height: 11px; border-radius: 3px; border: 1.5px solid #111; position: relative; }
+  .sb i b::after { content: ""; position: absolute; inset: 1.5px 4px 1.5px 1.5px; background: #111; border-radius: 1px; }
+  .cab { display: flex; align-items: center; gap: 10px; padding: 14px 18px 6px; }
+  .sol { width: 32px; height: 32px; object-fit: contain; }
+  .cab h1 { font-size: 17px; font-weight: 600; letter-spacing: -.02em; line-height: 1.1; }
+  .cab h1 small { display: block; font-size: 12px; font-weight: 500; color: var(--g); letter-spacing: 0; }
+  .vivo { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 600; color: var(--ok); background: #e3f5ec; padding: 5px 9px; border-radius: 99px; }
+  .vivo::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 3px rgba(34,160,107,.2); }
+  .cont { padding: 8px 14px 0; display: grid; gap: 10px; }
+  .card { background: #fff; border-radius: 20px; padding: 14px 15px; box-shadow: 0 1px 0 rgba(0,0,0,.03); }
+  .kpis { display: grid; grid-template-columns: 1.25fr 1fr; gap: 10px; }
+  .k-eti { font-size: 11.5px; color: var(--g); font-weight: 500; }
+  .k-num { font-size: 27px; font-weight: 600; letter-spacing: -.04em; line-height: 1.15; margin-top: 2px; }
+  .k-num small { font-size: 15px; }
+  .sube { display: inline-block; margin-top: 4px; font-size: 11px; font-weight: 600; color: var(--ok); background: #e3f5ec; padding: 2px 7px; border-radius: 99px; }
+  .oscura { background: #111; color: #fff; }
+  .oscura .k-eti { color: #aaa; }
+  .aforo { display: flex; align-items: center; gap: 14px; }
+  .anillo { position: relative; width: 86px; height: 86px; flex: none; }
+  .anillo svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+  .anillo b { position: absolute; inset: 0; display: grid; place-items: center; font-size: 20px; font-weight: 600; letter-spacing: -.03em; }
+  .af-t { font-size: 14px; font-weight: 600; }
+  .af-d { font-size: 12px; color: var(--g); margin-top: 2px; }
+  .af-barra { display: flex; gap: 3px; margin-top: 9px; }
+  .af-barra i { flex: 1; height: 6px; border-radius: 3px; background: #eee; }
+  .af-barra i.o { background: var(--n); }
+  .tit { display: flex; justify-content: space-between; align-items: baseline; }
+  .tit h2 { font-size: 13.5px; font-weight: 600; }
+  .tit span { font-size: 11.5px; color: var(--g); }
+  .barras { display: flex; align-items: flex-end; gap: 8px; height: 82px; margin-top: 12px; }
+  .barras div { flex: 1; display: grid; gap: 5px; justify-items: center; }
+  .barras i { width: 100%; border-radius: 6px; background: #f1e6d6; }
+  .barras .hoy i { background: linear-gradient(var(--n), var(--n2)); }
+  .barras small { font-size: 10px; color: var(--g); }
+  .consumo { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .c-num { font-size: 19px; font-weight: 600; letter-spacing: -.03em; margin-top: 2px; }
+  .c-num small { font-size: 12px; font-weight: 500; color: var(--g); }
+  .c-sp { display: block; width: 100%; height: 30px; margin-top: 6px; }
+  .srv { display: grid; gap: 8px; margin-top: 10px; }
+  .srv div { display: flex; align-items: center; gap: 10px; font-size: 12.5px; font-weight: 500; }
+  .srv .ic { width: 28px; height: 28px; border-radius: 9px; display: grid; place-items: center; background: #fff3e2; color: var(--n2); flex: none; }
+  .srv .ic svg { width: 16px; height: 16px; }
+  .srv em { margin-left: auto; font-style: normal; font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 99px; }
+  .ok { color: var(--ok); background: #e3f5ec; }
+  .uso { color: var(--n2); background: #fff3e2; }
+  .tabs { position: absolute; left: 0; right: 0; bottom: 0; height: 78px; background: rgba(255,255,255,.92); backdrop-filter: blur(10px); display: flex; justify-content: space-around; padding-top: 12px; border-top: 1px solid #eee; }
+  .tabs span { display: grid; justify-items: center; gap: 3px; font-size: 10px; color: #aaa; font-weight: 500; }
+  .tabs span svg { width: 21px; height: 21px; }
+  .tabs .on { color: var(--n2); }
+  .home { position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%); width: 120px; height: 5px; border-radius: 3px; background: #111; }
+</style>
+</head>
+<body>
+<div class="escena" id="escena">
+  <div class="blob"></div>
+  <div class="phone"><div class="scr">
+    <div class="isla"></div>
+    <div class="sb"><span>9:41</span><i><svg width="17" height="11" viewBox="0 0 17 11"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg><b></b></i></div>
+    <div class="cab"><img class="sol" src="/img/favicon-512.png" alt=""><h1 data-t="panel"></h1><span class="vivo" data-t="vivo"></span></div>
+    <div class="cont">
+      <div class="kpis">
+        <div class="card oscura"><p class="k-eti" data-t="ingHoy"></p><p class="k-num">412,50<small> €</small></p><span class="sube" data-t="vsAyer"></span></div>
+        <div class="card"><p class="k-eti" data-t="pagos"></p><p class="k-num">57</p><span class="sube" data-t="qr"></span></div>
+      </div>
+      <div class="card aforo">
+        <div class="anillo"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.5" fill="none" stroke="#f1e6d6" stroke-width="4"/><circle cx="18" cy="18" r="15.5" fill="none" stroke="url(#gr)" stroke-width="4" stroke-linecap="round" stroke-dasharray="74 100" pathLength="97.4"/><defs><linearGradient id="gr"><stop offset="0" stop-color="#f9a846"/><stop offset="1" stop-color="#d17400"/></linearGradient></defs></svg><b>76%</b></div>
+        <div style="flex:1"><p class="af-t" data-t="aforo"></p><p class="af-d" data-t="plazas"></p><div class="af-barra"><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i></i><i></i></div></div>
+      </div>
+      <div class="card">
+        <div class="tit"><h2 data-t="semana"></h2><span>2.318 €</span></div>
+        <div class="barras" id="barras"></div>
+      </div>
+      <div class="consumo">
+        <div class="card"><p class="k-eti" data-t="agua"></p><p class="c-num">1.240 <small>L</small></p><svg class="c-sp" viewBox="0 0 100 30" preserveAspectRatio="none"><path d="M0 24 L14 20 L28 22 L42 14 L56 16 L70 9 L84 11 L100 4" fill="none" stroke="#3b9ae1" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 24 L14 20 L28 22 L42 14 L56 16 L70 9 L84 11 L100 4 V30 H0Z" fill="rgba(59,154,225,.12)"/></svg></div>
+        <div class="card"><p class="k-eti" data-t="luz"></p><p class="c-num">86 <small>kWh</small></p><svg class="c-sp" viewBox="0 0 100 30" preserveAspectRatio="none"><path d="M0 18 L14 22 L28 15 L42 17 L56 10 L70 12 L84 6 L100 8" fill="none" stroke="#d17400" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 18 L14 22 L28 15 L42 17 L56 10 L70 12 L84 6 L100 8 V30 H0Z" fill="rgba(249,168,70,.16)"/></svg></div>
+      </div>
+      <div class="card">
+        <div class="tit"><h2 data-t="servicios"></h2><span data-t="ahora"></span></div>
+        <div class="srv">
+          <div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 20V9M3 11h18M7 11v2M11 11v2M15 11v2M19 11v2"/></svg></span><span data-t="s1"></span><em class="ok" data-t="abierta"></em></div>
+          <div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg></span><span data-t="s2"></span><em class="uso" data-t="enUso"></em></div>
+          <div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span><span data-t="s3"></span><em class="uso">3/4</em></div>
+        </div>
+      </div>
+    </div>
+    <nav class="tabs">
+      <span class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg><b data-t="t1"></b></span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 20h1"/></svg><b data-t="t2"></b></span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><b data-t="t3"></b></span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><b data-t="t4"></b></span>
+    </nav>
+    <div class="home"></div>
+  </div></div>
+</div>
+<script>
+const TX = {
+  es: { panel: 'Área Camper<small>Panel de control</small>', vivo: 'En directo', ingHoy: 'Ingresos hoy', vsAyer: '+18% vs ayer', pagos: 'Pagos hoy', qr: '92% con QR', aforo: 'Aforo actual', plazas: '38 de 50 plazas ocupadas', semana: 'Ingresos esta semana', dias: ['L','M','X','J','V','S','D'], agua: 'Agua hoy', luz: 'Luz hoy', servicios: 'Servicios', ahora: 'Ahora', s1: 'Barrera de acceso', s2: 'Punto de agua', s3: 'Puntos de luz', abierta: 'Operativa', enUso: 'En uso', t1: 'Panel', t2: 'Cobros', t3: 'Informes', t4: 'Cuenta' },
+  en: { panel: 'Camper Area<small>Control panel</small>', vivo: 'Live', ingHoy: 'Revenue today', vsAyer: '+18% vs yesterday', pagos: 'Payments today', qr: '92% by QR', aforo: 'Current occupancy', plazas: '38 of 50 pitches taken', semana: 'Revenue this week', dias: ['M','T','W','T','F','S','S'], agua: 'Water today', luz: 'Power today', servicios: 'Services', ahora: 'Now', s1: 'Entrance barrier', s2: 'Water point', s3: 'Power points', abierta: 'Running', enUso: 'In use', t1: 'Panel', t2: 'Payments', t3: 'Reports', t4: 'Account' },
+  ca: { panel: 'Àrea Càmper<small>Panell de control</small>', vivo: 'En directe', ingHoy: 'Ingressos avui', vsAyer: '+18% vs ahir', pagos: 'Pagaments avui', qr: '92% amb QR', aforo: 'Aforament actual', plazas: '38 de 50 places ocupades', semana: 'Ingressos aquesta setmana', dias: ['Dl','Dt','Dc','Dj','Dv','Ds','Dg'], agua: 'Aigua avui', luz: 'Llum avui', servicios: 'Serveis', ahora: 'Ara', s1: 'Barrera d’accés', s2: 'Punt d’aigua', s3: 'Punts de llum', abierta: 'Operativa', enUso: 'En ús', t1: 'Panell', t2: 'Cobraments', t3: 'Informes', t4: 'Compte' },
+  fr: { panel: 'Aire Camping-car<small>Tableau de bord</small>', vivo: 'En direct', ingHoy: 'Recettes du jour', vsAyer: '+18 % vs hier', pagos: 'Paiements du jour', qr: '92 % par QR', aforo: 'Occupation actuelle', plazas: '38 places sur 50 occupées', semana: 'Recettes de la semaine', dias: ['L','M','M','J','V','S','D'], agua: 'Eau aujourd’hui', luz: 'Électricité', servicios: 'Services', ahora: 'Maintenant', s1: 'Barrière d’accès', s2: 'Point d’eau', s3: 'Bornes électriques', abierta: 'En service', enUso: 'En cours', t1: 'Tableau', t2: 'Paiements', t3: 'Rapports', t4: 'Compte' },
+};
+const l = new URLSearchParams(location.search).get('l') || 'es', t = TX[l] || TX.es;
+document.documentElement.lang = l;
+document.querySelectorAll('[data-t]').forEach(e => e.innerHTML = t[e.dataset.t]);
+const alturas = [42, 55, 48, 66, 80, 100, 72];
+document.getElementById('barras').innerHTML = alturas.map((h, i) => `<div class="${i === 5 ? 'hoy' : ''}"><i style="height:${h * .62}px"></i><small>${t.dias[i]}</small></div>`).join('');
+</script>
+</body>
+</html>
