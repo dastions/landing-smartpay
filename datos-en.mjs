@@ -68,12 +68,12 @@ export const TARIFAS = {
   nota: 'All prices are monthly and exclude VAT. For motorhome areas, the base price includes the number of services shown; you can add more at the same unit price.',
   grupos: [
     { titulo: 'Access control (natural parks)', texto: 'Barrier or controlled access with online booking. A simple plan for spaces where entry control comes first.',
-      planes: [{ n: 'Barrier', s: 'Controlled area with online booking', inc: '1 service included', p: 89 }] },
+      planes: [{ n: 'Barrier', s: 'Controlled area with online booking', inc: '1 service included', p: 89, desde: true, medida: true }] },
     { titulo: 'Motorhome services', texto: 'Packs based on how many services you want to digitise (water, electricity, overnight stays, etc.). As you grow, you only pay for each extra service.',
       planes: [
         { n: 'Arranque con Café', s: 'Small areas just getting started', inc: '1 service included', p: 49, extra: 19 },
         { n: 'Trío Rueda Feliz', s: 'Areas with a varied offer', inc: '3 services included', p: 99, extra: 19, destacado: true },
-        { n: 'Área Festival', s: 'Sites with lots of services', inc: '6 services included', p: 139, extra: 19 },
+        { n: 'Enterprise', s: 'Consulting projects and large sites', inc: 'Services tailored to the project', consultar: true },
       ] },
     { titulo: 'Other services', texto: 'Payments for other services such as car washes, event ticketing, truck weighbridges and more.',
       planes: [

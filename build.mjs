@@ -226,12 +226,18 @@ const frase = (lineas, cls = '') => `
   <p class="frase-gigante" data-palabras>${lineas.map((l, i) => `<span class="fl${i === lineas.length - 1 && lineas.length > 2 ? ' suave' : ''}">${esc(l)}</span>`).join(' ')}</p>
 </section>`;
 
+// consultar: sin precio fijo (botón al formulario) · desde: «Desde X €» · medida: añade «proyectos a medida, consultar»
+const btnConsultar = () => `<a class="btn btn-sec plan-btn" href="${pagU('contacto')}?interes=${encodeURIComponent(L.opciones[L.opciones.length - 1])}"><span>${esc(L.consultar)}</span><i class="arw" aria-hidden="true"></i></a>`;
 const tarjetaPlan = pl => `
-<article class="plan${pl.destacado ? ' destacado' : ''}">
+<article class="plan${pl.destacado ? ' destacado' : ''}${pl.consultar ? ' consultar' : ''}">
   <h3>${esc(pl.n)}</h3><p class="plan-s">${esc(pl.s)}</p>
   <p class="plan-inc">${esc(pl.inc)}</p>
-  <p class="plan-p"><span class="num" data-contar>${pl.p}</span><span> ${L.mes}</span></p>
+  ${pl.consultar
+    ? `<p class="plan-p"><span class="plan-cons">${esc(L.aConsultar)}</span></p>`
+    : `<p class="plan-p">${pl.desde ? `<span class="plan-desde">${esc(L.desde)} </span>` : ''}<span class="num" data-contar>${pl.p}</span><span> ${L.mes}</span></p>`}
   ${pl.extra ? `<p class="plan-x">${L.extraServ} <strong>${pl.extra} ${L.porServ}</strong></p>` : ''}
+  ${pl.medida ? `<p class="plan-x">${esc(L.aMedida)}</p>` : ''}
+  ${pl.consultar || pl.medida ? btnConsultar() : ''}
 </article>`;
 
 const tarifasHTML = (grupos = TARIFAS.grupos) => `
@@ -432,7 +438,7 @@ ${frase(s.frase)}
 const migasLD = (nombre, url) => ({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: L.inicio, item: SITIO.url + u('/') }, { '@type': 'ListItem', position: 2, name: nombre, item: SITIO.url + url }] });
 
 const pagTarifas = () => head({ title: L.tarPag.title, desc: L.tarPag.desc, url: pagU('tarifas'), clave: 'tarifas', schema: [migasLD(L.tarifas, pagU('tarifas')),
-  { '@context': 'https://schema.org', '@type': 'OfferCatalog', name: 'SmartPay · ' + L.tarifas, itemListElement: TARIFAS.grupos.flatMap(g => g.planes.map(pl => ({ '@type': 'Offer', name: pl.n, description: pl.s + ' · ' + pl.inc, price: pl.p, priceCurrency: 'EUR', seller: { '@id': SITIO.url + '/#negocio' } }))) }] }) + header('tarifas', 'tarifas') +
+  { '@context': 'https://schema.org', '@type': 'OfferCatalog', name: 'SmartPay · ' + L.tarifas, itemListElement: TARIFAS.grupos.flatMap(g => g.planes.filter(pl => !pl.consultar).map(pl => ({ '@type': 'Offer', name: pl.n, description: pl.s + ' · ' + pl.inc, price: pl.p, priceCurrency: 'EUR', seller: { '@id': SITIO.url + '/#negocio' } }))) }] }) + header('tarifas', 'tarifas') +
   pagHero(L.tarifas, L.tarPag.h1, TARIFAS.nota) + `
 <section class="sec-tarifas sin-cab"><div class="cont">${tarifasHTML()}</div></section>` + respuestas() + cta() + footer();
 

@@ -68,12 +68,12 @@ export const TARIFAS = {
   nota: 'Todos los importes son mensuales y sin IVA. En caravaning, el precio base incluye el número de servicios indicado; puedes sumar más al mismo precio unitario.',
   grupos: [
     { titulo: 'Control de accesos (parques naturales)', texto: 'Barrera o acceso controlado con reserva online. Una tarifa sencilla para espacios que priorizan el control de entradas.',
-      planes: [{ n: 'Barrera', s: 'Área controlada con reserva online', inc: '1 servicio incluido', p: 89 }] },
+      planes: [{ n: 'Barrera', s: 'Área controlada con reserva online', inc: '1 servicio incluido', p: 89, desde: true, medida: true }] },
     { titulo: 'Servicios de caravaning', texto: 'Packs según cuántos servicios quieras digitalizar (agua, luz, pernocta, etc.). Si creces, pagas solo el extra por servicio adicional.',
       planes: [
         { n: 'Arranque con Café', s: 'Áreas pequeñas que empiezan', inc: '1 servicio incluido', p: 49, extra: 19 },
         { n: 'Trío Rueda Feliz', s: 'Áreas con oferta variada', inc: '3 servicios incluidos', p: 99, extra: 19, destacado: true },
-        { n: 'Área Festival', s: 'Zonas con muchos servicios', inc: '6 servicios incluidos', p: 139, extra: 19 },
+        { n: 'Enterprise', s: 'Proyectos de consultoría y grandes áreas', inc: 'Servicios según proyecto', consultar: true },
       ] },
     { titulo: 'Otros servicios', texto: 'Cobro de otros servicios como lavaderos, ticketing para eventos, básculas de camiones, etc.',
       planes: [

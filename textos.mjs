@@ -25,7 +25,7 @@ export const T = {
     ctaH: '¿Hablamos de tu proyecto?', ctaP: 'Cuéntanos tu caso y te preparamos una propuesta.',
     pieLema: 'Pago QR para caravanas, parques naturales y servicios públicos', copiar: 'Clic para copiar',
     legal: 'Legal', aviso: 'Aviso legal', privacidad: 'Política de privacidad', terminos: 'Términos y condiciones', pagosCon: 'Pagos con', y: 'y',
-    mes: '€/mes', extraServ: 'Servicios adicionales', porServ: '€/serv.', unidad: 'mes',
+    aConsultar: 'A consultar', desde: 'Desde', aMedida: 'Proyectos a medida: precio bajo consulta.', consultar: 'Consultar', mes: '€/mes', extraServ: 'Servicios adicionales', porServ: '€/serv.', unidad: 'mes',
     negocioDesc: 'Pago QR y cobro desatendido para áreas de autocaravanas, parques naturales y servicios públicos: control de accesos, parking, pernocta, agua, luz, aire, lavaderos, ticketing y básculas.',
     home: {
       title: 'Pago QR para caravanas, parques y servicios públicos | SmartPay',
@@ -68,7 +68,7 @@ export const T = {
     ctaH: 'Shall we talk about your project?', ctaP: 'Tell us about your case and we will prepare a proposal.',
     pieLema: 'QR payments for motorhomes, natural parks and public services', copiar: 'Click to copy',
     legal: 'Legal', aviso: 'Legal notice', privacidad: 'Privacy policy', terminos: 'Terms and conditions', pagosCon: 'Payments by', y: 'and',
-    mes: '€/month', extraServ: 'Additional services', porServ: '€/service', unidad: 'month',
+    aConsultar: 'On request', desde: 'From', aMedida: 'Tailor-made projects: price on request.', consultar: 'Ask us', mes: '€/month', extraServ: 'Additional services', porServ: '€/service', unidad: 'month',
     negocioDesc: 'QR payments and unattended charging for motorhome areas, natural parks and public services: access control, parking, overnight stays, water, power, air, car washes, ticketing and weighbridges.',
     home: {
       title: 'QR payments for motorhomes, parks and services | SmartPay',
@@ -111,7 +111,7 @@ export const T = {
     ctaH: 'Parlem del teu projecte?', ctaP: 'Explica’ns el teu cas i et preparem una proposta.',
     pieLema: 'Pagament QR per a caravanes, parcs naturals i serveis públics', copiar: 'Clic per copiar',
     legal: 'Legal', aviso: 'Avís legal', privacidad: 'Política de privacitat', terminos: 'Termes i condicions', pagosCon: 'Pagaments amb', y: 'i',
-    mes: '€/mes', extraServ: 'Serveis addicionals', porServ: '€/serv.', unidad: 'mes',
+    aConsultar: 'A consultar', desde: 'Des de', aMedida: 'Projectes a mida: preu a consultar.', consultar: 'Consultar', mes: '€/mes', extraServ: 'Serveis addicionals', porServ: '€/serv.', unidad: 'mes',
     negocioDesc: 'Pagament QR i cobrament desatès per a àrees d’autocaravanes, parcs naturals i serveis públics: control d’accessos, pàrquing, pernocta, aigua, llum, aire, rentadors, venda d’entrades i bàscules.',
     home: {
       title: 'Pagament QR per a caravanes, parcs i serveis | SmartPay',
@@ -154,7 +154,7 @@ export const T = {
     ctaH: 'Et si on parlait de votre projet ?', ctaP: 'Décrivez-nous votre besoin, nous vous préparons une proposition.',
     pieLema: 'Paiement QR pour camping-cars, parcs naturels et services publics', copiar: 'Cliquer pour copier',
     legal: 'Mentions', aviso: 'Mentions légales', privacidad: 'Politique de confidentialité', terminos: 'Conditions générales', pagosCon: 'Paiements via', y: 'et',
-    mes: '€/mois', extraServ: 'Services supplémentaires', porServ: '€/service', unidad: 'mois',
+    aConsultar: 'Sur demande', desde: 'Dès', aMedida: 'Projets sur mesure : prix sur demande.', consultar: 'Nous consulter', mes: '€/mois', extraServ: 'Services supplémentaires', porServ: '€/service', unidad: 'mois',
     negocioDesc: 'Paiement QR et encaissement sans personnel pour aires de camping-car, parcs naturels et services publics : contrôle d’accès, parking, nuitées, eau, électricité, air, lavage, billetterie et ponts-bascules.',
     home: {
       title: 'Paiement QR camping-cars, parcs et services | SmartPay',

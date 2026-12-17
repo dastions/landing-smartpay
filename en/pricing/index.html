@@ -26,12 +26,12 @@
 <link rel="apple-touch-icon" href="/img/favicon-180.png">
 <link rel="preload" href="/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link href="/css/fuentes.css" rel="stylesheet">
-<link rel="stylesheet" href="/css/estilos.css?v=mxrmb2ba">
+<link rel="stylesheet" href="/css/estilos.css?v=mxrvsxsg">
 <script>document.documentElement.classList.add('js')</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.appsmartpay.com/en/"},{"@type":"ListItem","position":2,"name":"Pricing","item":"https://www.appsmartpay.com/en/pricing/"}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"OfferCatalog","name":"SmartPay · Pricing","itemListElement":[{"@type":"Offer","name":"Barrier","description":"Controlled area with online booking · 1 service included","price":89,"priceCurrency":"EUR","seller":{"@id":"https://www.appsmartpay.com/#negocio"}},{"@type":"Offer","name":"Arranque con Café","description":"Small areas just getting started · 1 service included","price":49,"priceCurrency":"EUR","seller":{"@id":"https://www.appsmartpay.com/#negocio"}},{"@type":"Offer","name":"Trío Rueda Feliz","description":"Areas with a varied offer · 3 services included","price":99,"priceCurrency":"EUR","seller":{"@id":"https://www.appsmartpay.com/#negocio"}},{"@type":"Offer","name":"Área Festival","description":"Sites with lots of services · 6 services included","price":139,"priceCurrency":"EUR","seller":{"@id":"https://www.appsmartpay.com/#negocio"}},{"@type":"Offer","name":"Weighbridge","description":"Bank card reader POS terminal · 1 service included","price":19,"priceCurrency":"EUR","seller":{"@id":"https://www.appsmartpay.com/#negocio"}},{"@type":"Offer","name":"QR Payment","description":"Payment QR for digital services · 1 service included","price":19,"priceCurrency":"EUR","seller":{"@id":"https://www.appsmartpay.com/#negocio"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"OfferCatalog","name":"SmartPay · Pricing","itemListElement":[{"@type":"Offer","name":"Barrier","description":"Controlled area with online booking · 1 service included","price":89,"priceCurrency":"EUR","seller":{"@id":"https://www.appsmartpay.com/#negocio"}},{"@type":"Offer","name":"Arranque con Café","description":"Small areas just getting started · 1 service included","price":49,"priceCurrency":"EUR","seller":{"@id":"https://www.appsmartpay.com/#negocio"}},{"@type":"Offer","name":"Trío Rueda Feliz","description":"Areas with a varied offer · 3 services included","price":99,"priceCurrency":"EUR","seller":{"@id":"https://www.appsmartpay.com/#negocio"}},{"@type":"Offer","name":"Weighbridge","description":"Bank card reader POS terminal · 1 service included","price":19,"priceCurrency":"EUR","seller":{"@id":"https://www.appsmartpay.com/#negocio"}},{"@type":"Offer","name":"QR Payment","description":"Payment QR for digital services · 1 service included","price":19,"priceCurrency":"EUR","seller":{"@id":"https://www.appsmartpay.com/#negocio"}}]}</script>
 <script src="/js/vendor/lenis.min.js" defer></script>
-<script src="/js/app.js?v=mxrmb2ba" defer></script>
+<script src="/js/app.js?v=mxrvsxsg" defer></script>
 <script>try{if(!sessionStorage.getItem('sp-intro')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('intro');sessionStorage.setItem('sp-intro','1')}}catch(e){}</script>
 </head>
 <body>
@@ -101,8 +101,10 @@ if(document.readyState==='complete')listo();else addEventListener('load',listo);
 <article class="plan">
   <h3>Barrier</h3><p class="plan-s">Controlled area with online booking</p>
   <p class="plan-inc">1 service included</p>
-  <p class="plan-p"><span class="num" data-contar>89</span><span> €/month</span></p>
+  <p class="plan-p"><span class="plan-desde">From </span><span class="num" data-contar>89</span><span> €/month</span></p>
   
+  <p class="plan-x">Tailor-made projects: price on request.</p>
+  <a class="btn btn-sec plan-btn" href="/en/contact/?interes=Tailor-made%20project"><span>Ask us</span><i class="arw" aria-hidden="true"></i></a>
 </article></div>
   </div>
   <div class="t-grupo">
@@ -113,18 +115,24 @@ if(document.readyState==='complete')listo();else addEventListener('load',listo);
   <p class="plan-inc">1 service included</p>
   <p class="plan-p"><span class="num" data-contar>49</span><span> €/month</span></p>
   <p class="plan-x">Additional services <strong>19 €/service</strong></p>
+  
+  
 </article>
 <article class="plan destacado">
   <h3>Trío Rueda Feliz</h3><p class="plan-s">Areas with a varied offer</p>
   <p class="plan-inc">3 services included</p>
   <p class="plan-p"><span class="num" data-contar>99</span><span> €/month</span></p>
   <p class="plan-x">Additional services <strong>19 €/service</strong></p>
+  
+  
 </article>
-<article class="plan">
-  <h3>Área Festival</h3><p class="plan-s">Sites with lots of services</p>
-  <p class="plan-inc">6 services included</p>
-  <p class="plan-p"><span class="num" data-contar>139</span><span> €/month</span></p>
-  <p class="plan-x">Additional services <strong>19 €/service</strong></p>
+<article class="plan consultar">
+  <h3>Enterprise</h3><p class="plan-s">Consulting projects and large sites</p>
+  <p class="plan-inc">Services tailored to the project</p>
+  <p class="plan-p"><span class="plan-cons">On request</span></p>
+  
+  
+  <a class="btn btn-sec plan-btn" href="/en/contact/?interes=Tailor-made%20project"><span>Ask us</span><i class="arw" aria-hidden="true"></i></a>
 </article></div>
   </div>
   <div class="t-grupo">
@@ -135,11 +143,15 @@ if(document.readyState==='complete')listo();else addEventListener('load',listo);
   <p class="plan-inc">1 service included</p>
   <p class="plan-p"><span class="num" data-contar>19</span><span> €/month</span></p>
   
+  
+  
 </article>
 <article class="plan">
   <h3>QR Payment</h3><p class="plan-s">Payment QR for digital services</p>
   <p class="plan-inc">1 service included</p>
   <p class="plan-p"><span class="num" data-contar>19</span><span> €/month</span></p>
+  
+  
   
 </article></div>
   </div>

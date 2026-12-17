@@ -266,6 +266,13 @@ section { position: relative; }
 .plan-p { margin-top: 6px; }
 .plan-p .num { font-size: 56px; letter-spacing: -.05em; font-weight: 500; font-variant-numeric: tabular-nums; }
 .plan-x { font-size: 13px; color: var(--gris); margin-top: 6px; }
+.plan-desde { font-size: 18px; color: var(--gris); margin-right: 2px; }
+.plan.destacado .plan-desde { color: #aaa; }
+.plan-cons { display: inline-block; font-size: 40px; letter-spacing: -.04em; font-weight: 500; line-height: 1.15; padding: 6px 0; }
+.plan.consultar { display: flex; flex-direction: column; }
+.plan-btn { margin-top: 16px; align-self: flex-start; }
+.plan.consultar .plan-btn { margin-top: auto; padding-top: 0; }
+.plan.consultar .plan-p { margin-bottom: 16px; }
 .t-extras { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; padding-top: 30px; border-top: 1px solid var(--linea); }
 .t-extras p:last-child { font-size: 14px; color: var(--gris); }
 .pie-t { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--gris-2); margin-bottom: 10px; }

@@ -68,12 +68,12 @@ export const TARIFAS = {
   nota: "Tous les montants sont mensuels et hors TVA. Pour les aires de camping-car, le prix de base inclut le nombre de services indiqué ; vous pouvez en ajouter au même prix unitaire.",
   grupos: [
     { titulo: "Contrôle d'accès (parcs naturels)", texto: "Barrière ou accès contrôlé avec réservation en ligne. Un tarif simple pour les sites qui misent sur le contrôle des entrées.",
-      planes: [{ n: 'Barrière', s: 'Zone contrôlée avec réservation en ligne', inc: '1 service inclus', p: 89 }] },
+      planes: [{ n: 'Barrière', s: 'Zone contrôlée avec réservation en ligne', inc: '1 service inclus', p: 89, desde: true, medida: true }] },
     { titulo: 'Services pour camping-cars', texto: "Des packs selon le nombre de services à digitaliser (eau, électricité, nuitée, etc.). Si vous grandissez, vous ne payez que le service supplémentaire.",
       planes: [
         { n: 'Arranque con Café', s: 'Petites aires qui démarrent', inc: '1 service inclus', p: 49, extra: 19 },
         { n: 'Trío Rueda Feliz', s: 'Aires avec une offre variée', inc: '3 services inclus', p: 99, extra: 19, destacado: true },
-        { n: 'Área Festival', s: 'Sites avec de nombreux services', inc: '6 services inclus', p: 139, extra: 19 },
+        { n: 'Enterprise', s: 'Projets de conseil et grands sites', inc: 'Services selon le projet', consultar: true },
       ] },
     { titulo: 'Autres services', texto: "Encaissement d'autres services : stations de lavage, billetterie d'événements, ponts-bascules pour camions, etc.",
       planes: [

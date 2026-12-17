@@ -68,12 +68,12 @@ export const TARIFAS = {
   nota: 'Tots els imports són mensuals i sense IVA. En caravaning, el preu base inclou el nombre de serveis indicat; pots afegir-ne més al mateix preu unitari.',
   grupos: [
     { titulo: 'Control d\'accessos (parcs naturals)', texto: 'Barrera o accés controlat amb reserva en línia. Una tarifa senzilla per a espais que prioritzen el control d\'entrades.',
-      planes: [{ n: 'Barrera', s: 'Àrea controlada amb reserva en línia', inc: '1 servei inclòs', p: 89 }] },
+      planes: [{ n: 'Barrera', s: 'Àrea controlada amb reserva en línia', inc: '1 servei inclòs', p: 89, desde: true, medida: true }] },
     { titulo: 'Serveis de caravaning', texto: 'Packs segons quants serveis vulguis digitalitzar (aigua, llum, pernocta, etc.). Si creixes, només pagues l\'extra per servei addicional.',
       planes: [
         { n: 'Arranque con Café', s: 'Àrees petites que comencen', inc: '1 servei inclòs', p: 49, extra: 19 },
         { n: 'Trío Rueda Feliz', s: 'Àrees amb una oferta variada', inc: '3 serveis inclosos', p: 99, extra: 19, destacado: true },
-        { n: 'Área Festival', s: 'Zones amb molts serveis', inc: '6 serveis inclosos', p: 139, extra: 19 },
+        { n: 'Enterprise', s: 'Projectes de consultoria i grans àrees', inc: 'Serveis segons el projecte', consultar: true },
       ] },
     { titulo: 'Altres serveis', texto: 'Cobrament d\'altres serveis com rentadors, venda d\'entrades per a esdeveniments, bàscules de camions, etc.',
       planes: [
